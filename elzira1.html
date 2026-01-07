@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elzira - Beauty Store</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#6f6f6f;
+      --line:rgba(0,0,0,.09);
+      --shadow:0 14px 35px rgba(0,0,0,.10);
+      --pink:#f48aa0;
+      --pink2:#ff9fb1;
+      --cream:#fbf2c8;
+      --radius:18px;
+      --radius2:24px;
+      --max:1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:linear-gradient(180deg, #fff 0%, #fff 45%, #fff 100%);
+    }
+    a{color:inherit; text-decoration:none}
+    button,input,select{font:inherit}
+    .container{width:min(var(--max), calc(100% - 28px)); margin:0 auto;}
+    .hidden{display:none!important}
+
+    /* Topbar */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width:160px;
+    }
+    .logo{
+      padding:6px 14px;
+      border-radius:999px;
+      background:linear-gradient(180deg,#ffe3e9 0%, #ffd0da 100%);
+      border:1px solid rgba(0,0,0,.05);
+      box-shadow:0 4px 14px rgba(244,138,160,.22);
+      font-weight:900;
+      letter-spacing:.3px;
+    }
+    nav{
+      display:flex; flex-wrap:wrap; gap:8px;
+      justify-content:flex-end; align-items:center;
+    }
+    nav a{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      color:#333;
+      border:1px solid transparent;
+    }
+    nav a:hover{background:rgba(244,138,160,.12)}
+    nav a.active{
+      background:rgba(244,138,160,.18);
+      border-color:rgba(244,138,160,.35);
+    }
+    .right{
+      display:flex; align-items:center; gap:10px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .pill{
+      display:flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+    }
+    .search{
+      display:flex; align-items:center; gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      min-width:210px;
+    }
+    .search input{border:0; outline:0; width:100%; font-size:12px}
+
+    /* Pages */
+    .page{display:none; padding:18px 0 34px;}
+    .page.active{display:block}
+
+    /* Cards */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:14px 16px;
+      background:linear-gradient(180deg, rgba(244,138,160,.92) 0%, rgba(244,138,160,.72) 100%);
+      color:#fff;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .card .body{padding:16px}
+    .muted{color:var(--muted)}
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:10px 14px;
+      background:var(--pink);
+      color:#fff;
+      font-weight:900;
+      font-size:12px;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(244,138,160,.24);
+    }
+    .btn:hover{filter:brightness(.98)}
+    .btn:active{transform:translateY(1px)}
+    .btn.outline{
+      background:#fff;
+      color:var(--pink);
+      border:1px solid rgba(244,138,160,.48);
+      box-shadow:none;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--pink);
+      border:1px solid rgba(244,138,160,.25);
+      box-shadow:none;
+    }
+    .btn.wide{width:100%}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .spacer{height:10px}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:16px;
+      align-items:stretch;
+    }
+    .hero-left{
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      background:#fff;
+    }
+    .hero-left .inner{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      min-height:240px;
+    }
+    .hero-art{
+      background:linear-gradient(180deg,#ffe8ee 0%, #ffd3dc 100%);
+      padding:14px;
+      display:grid; place-items:center;
+    }
+    .artbox{
+      width:100%;
+      height:100%;
+      min-height:190px;
+      border-radius:16px;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.65), rgba(255,255,255,0) 55%),
+        linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 100%);
+      border:1px solid rgba(255,255,255,.35);
+    }
+    .hero-copy{
+      background:var(--cream);
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:10px;
+    }
+    .hero-copy h1{
+      margin:0;
+      font-weight:600;
+      color:#9b9b9b;
+      line-height:1.15;
+      font-size:30px;
+    }
+    .hero-copy p{margin:0; font-size:12px; color:#5f5f5f; line-height:1.6}
+    .hero-copy .kicker{margin-top:6px; color:#ff4d7a; font-weight:900; font-size:12px}
+    .hero-left .actions{
+      padding:12px 16px;
+      border-top:1px solid var(--line);
+      background:#fff;
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+
+    /* Quick panels */
+    .mini{
+      border-radius:var(--radius2);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      background:#fff;
+    }
+    .mini .head{
+      background:linear-gradient(180deg, rgba(244,138,160,.88) 0%, rgba(244,138,160,.70) 100%);
+      color:#fff;
+      padding:12px 14px;
+      font-weight:900;
+      text-transform:lowercase;
+    }
+    .mini .body{padding:14px}
+    .stat{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .stat .box{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:linear-gradient(180deg, rgba(244,138,160,.08), rgba(244,138,160,.03));
+    }
+    .stat .num{font-weight:1000; font-size:18px}
+    .stat .label{font-size:11px; color:var(--muted); font-weight:700}
+
+    /* Forms */
+    .form{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .field input, .field select{
+      width:100%;
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      outline:none;
+      background:#fff;
+    }
+
+    /* Products */
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:13px;
+      color:#ff4d7a;
+      font-weight:1000;
+      letter-spacing:.2px;
+    }
+    .products{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+    }
+    .product{
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 12px 26px rgba(0,0,0,.05);
+    }
+    .pimg{
+      height:150px;
+      background:#f7f7f7;
+      border-bottom:1px solid rgba(0,0,0,.04);
+      overflow:hidden;
+    }
+    .pimg img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .pbody{padding:12px}
+    .pname{font-weight:1000; font-size:12px; margin:0 0 4px}
+    .pdesc{font-size:11px; color:var(--muted); margin:0 0 10px}
+    .pfoot{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .price{font-weight:1000; font-size:12px}
+    .tag{
+      font-size:10px;
+      padding:5px 8px;
+      border-radius:999px;
+      border:1px solid rgba(244,138,160,.25);
+      background:rgba(244,138,160,.10);
+      color:#ff4d7a;
+      font-weight:900;
+      white-space:nowrap;
+    }
+
+    /* Cart */
+    .cart-item{
+      display:grid;
+      grid-template-columns: 64px 1fr auto;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      margin-bottom:10px;
+      background:rgba(244,138,160,.06);
+    }
+    .cart-item img{
+      width:64px;height:64px;border-radius:16px;object-fit:cover;
+      border:1px solid rgba(0,0,0,.06);
+      background:#fff;
+    }
+    .qty{
+      display:flex; align-items:center; gap:8px;
+      justify-content:flex-end;
+    }
+    .qty button{
+      width:28px;height:28px;border-radius:10px;
+      border:1px solid var(--line);
+      background:#fff; cursor:pointer; font-weight:1000;
+    }
+    .qty .n{min-width:18px;text-align:center;font-weight:1000}
+    .sum{
+      border-top:1px dashed rgba(0,0,0,.15);
+      padding-top:12px;
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      align-items:end;
+      font-size:12px;
+    }
+    .sum b{font-weight:1000}
+    .sum .right{text-align:right}
+
+    /* Analyzer */
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+      font-size:12px;
+      font-weight:900;
+      color:#444;
+    }
+    .chip.active{
+      border-color:rgba(244,138,160,.55);
+      background:rgba(244,138,160,.16);
+      color:#ff4d7a;
+    }
+    .notice{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.08);
+      background:rgba(255,255,255,.6);
+      font-size:12px;
+      color:#444;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      padding:10px 12px;
+      border-radius:999px;
+      background:#111;
+      color:#fff;
+      font-size:12px;
+      box-shadow:0 18px 40px rgba(0,0,0,.22);
+      display:none;
+      z-index:200;
+      max-width:min(520px, calc(100% - 28px));
+      text-align:center;
+    }
+    .toast.show{display:block; animation:pop .18s ease-out}
+    @keyframes pop{from{transform:translateX(-50%) translateY(8px); opacity:.2} to{transform:translateX(-50%) translateY(0); opacity:1}}
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .hero-left .inner{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:1fr}
+      .search{min-width:160px}
+    }
+    @media (max-width: 520px){
+      nav{display:none}
+      .products{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">Elzira</div>
+      </div>
+
+      <nav aria-label="Menu">
+        <a href="#" data-go="home" class="active">Beranda</a>
+        <a href="#" data-go="products">Produk</a>
+        <a href="#" data-go="cart">Keranjang</a>
+        <a href="#" data-go="checkout">Checkout</a>
+        <a href="#" data-go="analyzer">Skin Analyzer</a>
+        <a href="#" data-go="dashboard">Dashboard</a>
+      </nav>
+
+      <div class="right">
+        <div class="search" title="Cari produk">
+          🔎 <input id="q" placeholder="Cari produk..." />
+        </div>
+        <div class="pill" data-go="cart">🛒 <span id="cartCount">0</span></div>
+        <div class="pill" id="authPill">Masuk</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main id="home" class="page active">
+    <div class="container hero">
+      <section class="hero-left">
+        <div class="inner">
+          <div class="hero-art"><div class="artbox" aria-hidden="true"></div></div>
+          <div class="hero-copy">
+            <h1>Tampil Lebih Percaya Diri<br/>Setiap Hari</h1>
+            <p>Elzira beauty store demo — sudah lengkap register, login, produk, keranjang, checkout, dan skin analyzer.</p>
+            <div class="kicker">Tentang Kami</div>
+            <p>Kami percaya bahwa kecantikan adalah ekspresi diri. Pilih produk favoritmu dan checkout dengan mudah.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn outline" data-go="products">Lihat Produk</button>
+          <button class="btn" data-go="auth">Register / Login</button>
+        </div>
+      </section>
+
+      <aside class="mini">
+        <div class="head">ringkasan cepat</div>
+        <div class="body">
+          <div class="muted">Status akun</div>
+          <div style="font-weight:1000; margin-top:6px" id="statusUser">Belum login</div>
+
+          <div class="stat">
+            <div class="box">
+              <div class="num" id="statCart">0</div>
+              <div class="label">Item keranjang</div>
+            </div>
+            <div class="box">
+              <div class="num" id="statTotal">Rp 0</div>
+              <div class="label">Total sementara</div>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <button class="btn wide" data-go="dashboard">Buka Dashboard</button>
+          <div class="spacer"></div>
+          <button class="btn ghost wide" data-go="analyzer">Cek Skin Analyzer</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- AUTH -->
+  <main id="auth" class="page">
+    <div class="container grid">
+      <section class="card">
+        <div class="head">REGISTER</div>
+        <div class="body">
+          <div class="form">
+            <div class="field"><input id="r_full" placeholder="Nama lengkap" /></div>
+            <div class="field"><input id="r_user" placeholder="Username" /></div>
+            <div class="field"><input id="r_pass" placeholder="Password" type="password" /></div>
+            <button class="btn" id="btnRegister">Daftar</button>
+            <div class="muted" style="font-size:12px">Akun disimpan di browser (localStorage) untuk demo.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="head">LOGIN</div>
+        <div class="body">
+          <div class="form">
+            <div class="field"><input id="l_user" placeholder="Username" /></div>
+            <div class="field"><input id="l_pass" placeholder="Password" type="password" /></div>
+            <button class="btn" id="btnLogin">Masuk</button>
+            <button class="btn outline" id="btnLogout">Logout</button>
+            <div class="notice" id="authNote">Silakan login untuk checkout.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PRODUCTS -->
+  <main id="products" class="page">
+    <div class="container">
+      <div class="section-title">
+        <h2>Beranda Produk</h2>
+        <div class="row">
+          <span class="tag">Produk Asli (Foto)</span>
+          <button class="btn outline" data-go="cart">Lihat Keranjang</button>
+        </div>
+      </div>
+
+      <div class="products" id="productGrid"></div>
+    </div>
+  </main>
+
+  <!-- CART -->
+  <main id="cart" class="page">
+    <div class="container grid">
+      <section class="card">
+        <div class="head">Keranjang Belanja</div>
+        <div class="body" id="cartBody"></div>
+      </section>
+
+      <aside class="card">
+        <div class="head">Ringkasan</div>
+        <div class="body">
+          <div class="sum">
+            <div>Subtotal</div><div class="right" id="sumSubtotal">Rp 0</div>
+            <div>Ongkir</div><div class="right">Gratis</div>
+            <div><b>Total</b></div><div class="right"><b id="sumTotal">Rp 0</b></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn wide" data-go="checkout">Lanjut Checkout</button>
+          <div class="spacer"></div>
+          <button class="btn outline wide" id="btnClearCart">Kosongkan Keranjang</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- CHECKOUT -->
+  <main id="checkout" class="page">
+    <div class="container grid">
+      <section class="card">
+        <div class="head">Checkout</div>
+        <div class="body">
+          <div class="muted" style="font-size:12px">Isi data pengiriman, lalu klik Bayar.</div>
+          <div class="spacer"></div>
+          <div class="form">
+            <div class="field"><input id="c_name" placeholder="Nama penerima" /></div>
+            <div class="field"><input id="c_phone" placeholder="Nomor HP" /></div>
+            <div class="field"><input id="c_addr" placeholder="Alamat lengkap" /></div>
+            <div class="row">
+              <button class="btn" id="btnPay">Bayar & Selesaikan</button>
+              <button class="btn outline" data-go="cart">Kembali</button>
+            </div>
+            <div class="notice" id="checkoutNote">* Harus login agar bisa bayar.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="head">Total Pembayaran</div>
+        <div class="body">
+          <div style="font-size:12px" class="muted">Total saat ini</div>
+          <div style="font-size:26px; font-weight:1000; margin-top:8px" id="checkoutTotal">Rp 0</div>
+          <div class="spacer"></div>
+          <button class="btn ghost wide" data-go="analyzer">Cek Skin Analyzer dulu</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ANALYZER -->
+  <main id="analyzer" class="page">
+    <div class="container grid">
+      <section class="card">
+        <div class="head">Skin Analyzer</div>
+        <div class="body">
+          <div class="muted" style="font-size:12px">Pilih tipe kulit dan concern utama (demo).</div>
+          <div class="spacer"></div>
+
+          <div style="font-weight:1000; font-size:12px; margin-bottom:8px">Tipe Kulit</div>
+          <div class="chips" id="chipType">
+            <div class="chip" data-v="Kering">Kering</div>
+            <div class="chip" data-v="Berminyak">Berminyak</div>
+            <div class="chip" data-v="Kombinasi">Kombinasi</div>
+            <div class="chip" data-v="Sensitif">Sensitif</div>
+          </div>
+
+          <div class="spacer"></div>
+          <div style="font-weight:1000; font-size:12px; margin-bottom:8px">Concern Utama</div>
+          <div class="chips" id="chipConcern">
+            <div class="chip" data-v="Kusam">Kusam</div>
+            <div class="chip" data-v="Jerawat">Jerawat</div>
+            <div class="chip" data-v="Pori-pori">Pori-pori</div>
+            <div class="chip" data-v="Noda hitam">Noda hitam</div>
+            <div class="chip" data-v="Kemerahan">Kemerahan</div>
+            <div class="chip" data-v="Kulit tertarik">Kulit tertarik</div>
+          </div>
+
+          <div class="notice" id="skinResult">Belum ada pilihan.</div>
+
+          <div class="row">
+            <button class="btn" id="btnSaveSkin">Simpan</button>
+            <button class="btn outline" data-go="products">Lihat Produk</button>
+            <button class="btn ghost" data-go="checkout">Ke Checkout</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mini">
+        <div class="head">rekomendasi (demo)</div>
+        <div class="body">
+          <div class="muted" style="font-size:12px">Berdasarkan pilihanmu, rekomendasi cepat:</div>
+          <div class="spacer"></div>
+          <div class="notice" id="skinReco">Pilih dulu tipe kulit & concern.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard" class="page">
+    <div class="container grid">
+      <section class="card">
+        <div class="head">Dashboard</div>
+        <div class="body">
+          <div style="font-weight:1000; font-size:14px" id="dashHello">Halo!</div>
+          <div class="muted" style="font-size:12px; margin-top:6px">
+            Ini dashboard sederhana (status akun, ringkasan order demo).
+          </div>
+
+          <div class="spacer"></div>
+          <div class="stat">
+            <div class="box">
+              <div class="num" id="dashCart">0</div>
+              <div class="label">Item di keranjang</div>
+            </div>
+            <div class="box">
+              <div class="num" id="dashSpent">Rp 0</div>
+              <div class="label">Total sementara</div>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="notice" id="dashLast">Belum ada pesanan selesai.</div>
+
+          <div class="row">
+            <button class="btn" data-go="products">Belanja</button>
+            <button class="btn outline" data-go="cart">Keranjang</button>
+            <button class="btn ghost" id="btnWipe">Reset Data Demo</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="head">Akun</div>
+        <div class="body">
+          <div class="muted" style="font-size:12px">Login untuk mengaktifkan checkout.</div>
+          <div class="spacer"></div>
+          <button class="btn wide" data-go="auth">Buka Halaman Login</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const $ = (q)=>document.querySelector(q);
+    const $$ = (q)=>document.querySelectorAll(q);
+
+    const money = (n)=> "Rp " + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+    const toast = (msg)=>{
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=>el.classList.remove("show"), 1800);
+    };
+
+    // Fallback gambar (kalau internet mati) -> SVG dataURI
+    function svgFallback(kind, label){
+      const palettes = {
+        lipstick:["#ffd1dc","#f48aa0","#ff9fb1"],
+        moist:["#d6f4ff","#6fb7ff","#b8e8ff"],
+        gloss:["#ffe7d6","#ff9f8a","#ffd1b8"],
+        tint:["#dcfff1","#46d6b7","#b6ffe9"],
+        powder:["#efe4ff","#b98cff","#d9c7ff"],
+        blush:["#fff2d6","#f2c17a","#ffe0b0"],
+        brow:["#efe4ff","#b98cff","#d9c7ff"],
+        sunscreen:["#fff2d6","#f2c17a","#ffe0b0"],
+      };
+      const p = palettes[kind] || palettes.lipstick;
+      const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="#fff"/>
+          </linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" rx="42" fill="url(#bg)"/>
+        <circle cx="110" cy="120" r="90" fill="${p[1]}" opacity=".22"/>
+        <circle cx="520" cy="520" r="140" fill="${p[2]}" opacity=".16"/>
+        <rect x="230" y="150" width="140" height="290" rx="28" fill="url(#body)" opacity=".95"/>
+        <rect x="250" y="125" width="100" height="50" rx="18" fill="#fff" opacity=".85"/>
+        <ellipse cx="300" cy="455" rx="180" ry="30" fill="rgba(0,0,0,.10)"/>
+        <text x="300" y="520" text-anchor="middle" font-size="26" font-weight="900" fill="rgba(0,0,0,.55)"
+          font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial">${label}</text>
+        <text x="300" y="555" text-anchor="middle" font-size="18" font-weight="800" fill="rgba(0,0,0,.35)"
+          font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial">ELZIRA</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Foto produk (real photo) dari Unsplash (butuh internet).
+    // Kalau gagal load, akan fallback ke SVG.
+    const PRODUCTS = [
+      {id:"p1", name:"Creamate Liquid Lipstick", desc:"Lipstick tahan lama & nyaman dipakai.", price:52000, tag:"Best",
+        img:"https://source.unsplash.com/600x600/?lipstick,cosmetics", fb:svgFallback("lipstick","Lipstick")},
+      {id:"p2", name:"Water Bright Glow Gel Moisturizer", desc:"Melembapkan, ringan, dan segar.", price:42000, tag:"Glow",
+        img:"https://source.unsplash.com/600x600/?moisturizer,skincare", fb:svgFallback("moist","Moisturizer")},
+      {id:"p3", name:"Glossy Stain 01 Autumn Bell", desc:"Hasil glossy natural untuk harian.", price:56000, tag:"New",
+        img:"https://source.unsplash.com/600x600/?lipgloss,makeup", fb:svgFallback("gloss","Glossy")},
+      {id:"p4", name:"Airy Surprise Tint", desc:"Tint ringan dengan warna cantik.", price:50000, tag:"Hot",
+        img:"https://source.unsplash.com/600x600/?lip-tint,cosmetics", fb:svgFallback("tint","Tint")},
+      {id:"p5", name:"Soft Powder Compact", desc:"Bedak halus untuk tampilan matte.", price:45000, tag:"Smooth",
+        img:"https://source.unsplash.com/600x600/?powder,makeup", fb:svgFallback("powder","Powder")},
+      {id:"p6", name:"Blush Pop Cheek", desc:"Blush natural mudah dibaurkan.", price:47000, tag:"Cute",
+        img:"https://source.unsplash.com/600x600/?blush,cosmetic", fb:svgFallback("blush","Blush")},
+      {id:"p7", name:"Brow Define Pencil", desc:"Alis rapi tahan lama.", price:35000, tag:"Easy",
+        img:"https://source.unsplash.com/600x600/?eyebrow,pencil,makeup", fb:svgFallback("brow","Brow")},
+      {id:"p8", name:"Daily Sunscreen SPF50", desc:"Lindungi kulit setiap hari.", price:65000, tag:"SPF",
+        img:"https://source.unsplash.com/600x600/?sunscreen,skincare", fb:svgFallback("sunscreen","SPF50")},
+    ];
+
+    const store = {
+      get(key, fallback){
+        try{
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        }catch{ return fallback; }
+      },
+      set(key, val){ localStorage.setItem(key, JSON.stringify(val)); },
+      del(key){ localStorage.removeItem(key); }
+    };
+
+    function getUsers(){ return store.get("elzira_users", []); }
+    function setUsers(v){ store.set("elzira_users", v); }
+
+    function getSession(){ return store.get("elzira_session", null); }
+    function setSession(v){ store.set("elzira_session", v); }
+
+    function getCart(){ return store.get("elzira_cart", []); }
+    function setCart(v){ store.set("elzira_cart", v); }
+
+    function getSkin(){ return store.get("elzira_skin", null); }
+    function setSkin(v){ store.set("elzira_skin", v); }
+
+    function getLastOrder(){ return store.get("elzira_last_order", null); }
+    function setLastOrder(v){ store.set("elzira_last_order", v); }
+
+    function go(id){
+      $$(".page").forEach(p=>p.classList.remove("active"));
+      const page = document.getElementById(id);
+      if(page) page.classList.add("active");
+
+      $$("nav a").forEach(a=>a.classList.remove("active"));
+      const nav = document.querySelector(`nav a[data-go="${id}"]`);
+      if(nav) nav.classList.add("active");
+
+      if(id==="products") renderProducts($("#q").value || "");
+      if(id==="cart") renderCart();
+      if(id==="checkout") renderCheckout();
+      if(id==="dashboard") renderDashboard();
+      if(id==="analyzer") renderAnalyzer();
+
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    document.addEventListener("click",(e)=>{
+      const link = e.target.closest("[data-go]");
+      if(!link) return;
+      e.preventDefault();
+      go(link.getAttribute("data-go"));
+    });
+
+    function refreshAuthUI(){
+      const sess = getSession();
+      const pill = $("#authPill");
+      if(sess){
+        pill.textContent = "Logout";
+        pill.onclick = ()=>{
+          setSession(null);
+          toast("Logout berhasil.");
+          refreshAuthUI();
+          renderDashboard();
+          renderCheckout();
+        };
+        $("#statusUser").textContent = "Login: " + sess.fullname;
+      }else{
+        pill.textContent = "Masuk";
+        pill.onclick = ()=>go("auth");
+        $("#statusUser").textContent = "Belum login";
+      }
+      $("#authNote").textContent = sess ? "Login berhasil. Kamu bisa checkout." : "Silakan login untuk checkout.";
+      renderStats();
+    }
+
+    $("#btnRegister").addEventListener("click", ()=>{
+      const fullname = $("#r_full").value.trim();
+      const username = $("#r_user").value.trim();
+      const password = $("#r_pass").value;
+
+      if(!fullname || !username || !password){
+        toast("Lengkapi data register.");
+        return;
+      }
+      const users = getUsers();
+      if(users.some(u => u.username.toLowerCase()===username.toLowerCase())){
+        toast("Username sudah dipakai.");
+        return;
+      }
+      users.push({fullname, username, password});
+      setUsers(users);
+      toast("Register berhasil. Silakan login.");
+      $("#r_full").value=""; $("#r_user").value=""; $("#r_pass").value="";
+    });
+
+    $("#btnLogin").addEventListener("click", ()=>{
+      const username = $("#l_user").value.trim();
+      const password = $("#l_pass").value;
+      const users = getUsers();
+      const u = users.find(x => x.username.toLowerCase()===username.toLowerCase() && x.password===password);
+      if(!u){ toast("Login gagal. Cek lagi."); return; }
+      setSession({username:u.username, fullname:u.fullname});
+      toast("Login berhasil!");
+      $("#l_user").value=""; $("#l_pass").value="";
+      refreshAuthUI();
+      go("dashboard");
+    });
+
+    $("#btnLogout").addEventListener("click", ()=>{
+      setSession(null);
+      toast("Logout berhasil.");
+      refreshAuthUI();
+    });
+
+    function renderProducts(query=""){
+      const q = query.trim().toLowerCase();
+      const grid = $("#productGrid");
+      const list = PRODUCTS.filter(p => !q || p.name.toLowerCase().includes(q));
+      grid.innerHTML = "";
+      list.forEach(p=>{
+        const el = document.createElement("div");
+        el.className = "product";
+
+        el.innerHTML = `
+          <div class="pimg">
+            <img alt="${p.name}">
+          </div>
+          <div class="pbody">
+            <div class="row" style="justify-content:space-between">
+              <span class="tag">${p.tag}</span>
+              <span class="price">${money(p.price)}</span>
+            </div>
+            <p class="pname">${p.name}</p>
+            <p class="pdesc">${p.desc}</p>
+            <div class="row" style="justify-content:space-between">
+              <button class="btn outline" data-add="${p.id}">Tambah</button>
+              <button class="btn" data-buy="${p.id}">Beli</button>
+            </div>
+          </div>
+        `;
+        const img = el.querySelector("img");
+        img.src = p.img;
+        img.onerror = ()=>{ img.src = p.fb; };
+        grid.appendChild(el);
+      });
+    }
+
+    $("#q").addEventListener("input", (e)=> renderProducts(e.target.value));
+
+    document.addEventListener("click",(e)=>{
+      const addBtn = e.target.closest("[data-add]");
+      const buyBtn = e.target.closest("[data-buy]");
+      if(!addBtn && !buyBtn) return;
+
+      const id = (addBtn || buyBtn).getAttribute(addBtn ? "data-add" : "data-buy");
+      addToCart(id, 1);
+      toast("Produk masuk keranjang.");
+      if(buyBtn) go("cart");
+    });
+
+    function addToCart(id, qty){
+      const cart = getCart();
+      const it = cart.find(x=>x.id===id);
+      if(it) it.qty += qty;
+      else cart.push({id, qty});
+      setCart(cart);
+      renderStats();
+    }
+
+    function renderCart(){
+      const cart = getCart();
+      const wrap = $("#cartBody");
+      wrap.innerHTML = "";
+
+      if(cart.length===0){
+        wrap.innerHTML = `<div class="muted">Keranjang masih kosong. Silakan tambah produk.</div>
+                          <div class="spacer"></div>
+                          <button class="btn" data-go="products">Belanja Sekarang</button>`;
+        updateSums();
+        return;
+      }
+
+      cart.forEach(item=>{
+        const p = PRODUCTS.find(x=>x.id===item.id);
+        if(!p) return;
+
+        const row = document.createElement("div");
+        row.className="cart-item";
+        row.innerHTML = `
+          <img alt="${p.name}">
+          <div>
+            <div style="font-weight:1000">${p.name}</div>
+            <div class="muted" style="font-size:12px">${money(p.price)} / item</div>
+          </div>
+          <div class="qty">
+            <button data-minus="${item.id}">−</button>
+            <div class="n">${item.qty}</div>
+            <button data-plus="${item.id}">+</button>
+            <button data-del="${item.id}" title="Hapus" style="margin-left:6px">🗑</button>
+          </div>
+        `;
+        const img = row.querySelector("img");
+        img.src = p.img;
+        img.onerror = ()=>{ img.src = p.fb; };
+        wrap.appendChild(row);
+      });
+
+      const actions = document.createElement("div");
+      actions.className="row";
+      actions.innerHTML = `
+        <button class="btn" data-go="checkout">Checkout</button>
+        <button class="btn outline" data-go="products">Tambah Produk</button>
+      `;
+      wrap.appendChild(actions);
+
+      updateSums();
+    }
+
+    document.addEventListener("click",(e)=>{
+      const minus = e.target.closest("[data-minus]");
+      const plus  = e.target.closest("[data-plus]");
+      const del   = e.target.closest("[data-del]");
+      if(!minus && !plus && !del) return;
+
+      const cart = getCart();
+      const id = (minus||plus||del).getAttribute(minus?"data-minus":plus?"data-plus":"data-del");
+      const it = cart.find(x=>x.id===id);
+      if(!it) return;
+
+      if(minus){ it.qty = Math.max(1, it.qty-1); }
+      if(plus){ it.qty += 1; }
+      if(del){
+        const idx = cart.findIndex(x=>x.id===id);
+        if(idx>-1) cart.splice(idx,1);
+      }
+      setCart(cart);
+      renderCart();
+      renderStats();
+    });
+
+    $("#btnClearCart").addEventListener("click", ()=>{
+      setCart([]);
+      toast("Keranjang dikosongkan.");
+      renderCart();
+      renderStats();
+    });
+
+    function cartTotal(){
+      const cart = getCart();
+      return cart.reduce((sum,it)=>{
+        const p = PRODUCTS.find(x=>x.id===it.id);
+        return sum + (p ? p.price*it.qty : 0);
+      },0);
+    }
+
+    function updateSums(){
+      const total = cartTotal();
+      $("#sumSubtotal").textContent = money(total);
+      $("#sumTotal").textContent = money(total);
+      $("#checkoutTotal").textContent = money(total);
+    }
+
+    function renderCheckout(){
+      updateSums();
+      const sess = getSession();
+      const cart = getCart();
+      const note = $("#checkoutNote");
+      const btn = $("#btnPay");
+
+      if(!sess){
+        note.textContent = "* Kamu belum login. Silakan login dulu.";
+        btn.disabled = true; btn.style.opacity = .6;
+      }else if(cart.length===0){
+        note.textContent = "* Keranjang kosong. Tambahkan produk dulu.";
+        btn.disabled = true; btn.style.opacity = .6;
+      }else{
+        note.textContent = "Siap dibayar. Klik Bayar & Selesaikan.";
+        btn.disabled = false; btn.style.opacity = 1;
+        if(!$("#c_name").value) $("#c_name").value = sess.fullname;
+      }
+    }
+
+    $("#btnPay").addEventListener("click", ()=>{
+      const sess = getSession();
+      const cart = getCart();
+      if(!sess){ toast("Login dulu ya."); go("auth"); return; }
+      if(cart.length===0){ toast("Keranjang kosong."); go("products"); return; }
+
+      const name = $("#c_name").value.trim();
+      const phone = $("#c_phone").value.trim();
+      const addr = $("#c_addr").value.trim();
+      if(!name || !phone || !addr){
+        toast("Lengkapi data pengiriman.");
+        return;
+      }
+
+      const total = cartTotal();
+      setLastOrder({
+        at: new Date().toISOString(),
+        name, phone, addr,
+        total, items: cart
+      });
+
+      setCart([]);
+      renderStats();
+      toast("Checkout berhasil! Pesanan selesai.");
+      go("dashboard");
+      renderDashboard();
+
+      $("#c_phone").value = "";
+      $("#c_addr").value = "";
+    });
+
+    function selectOne(containerId, el){
+      const box = document.getElementById(containerId);
+      [...box.querySelectorAll(".chip")].forEach(c=>c.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function getSelected(containerId){
+      const box = document.getElementById(containerId);
+      const active = box.querySelector(".chip.active");
+      return active ? active.getAttribute("data-v") : null;
+    }
+
+    $("#chipType").addEventListener("click",(e)=>{
+      const chip = e.target.closest(".chip");
+      if(!chip) return;
+      selectOne("chipType", chip);
+      renderSkinText();
+    });
+    $("#chipConcern").addEventListener("click",(e)=>{
+      const chip = e.target.closest(".chip");
+      if(!chip) return;
+      selectOne("chipConcern", chip);
+      renderSkinText();
+    });
+
+    function renderSkinText(){
+      const type = getSelected("chipType");
+      const concern = getSelected("chipConcern");
+      const text = (!type && !concern)
+        ? "Belum ada pilihan."
+        : `Tipe Kulit: ${type || "-"} | Concern: ${concern || "-"}`;
+      $("#skinResult").textContent = text;
+
+      let reco = "Pilih dulu tipe kulit & concern.";
+      if(type || concern){
+        const tips = [];
+        if(type==="Kering") tips.push("Rekomendasi: Moisturizer + Sunscreen");
+        if(type==="Berminyak") tips.push("Rekomendasi: Sunscreen ringan + Powder");
+        if(type==="Kombinasi") tips.push("Rekomendasi: Skincare seimbang + Tint");
+        if(type==="Sensitif") tips.push("Rekomendasi: Produk gentle, patch test dulu");
+        if(concern==="Jerawat") tips.push("Concern: pilih produk non-comedogenic");
+        if(concern==="Kusam") tips.push("Concern: pilih skincare glowing");
+        if(concern==="Noda hitam") tips.push("Concern: sunscreen wajib");
+        if(concern==="Kemerahan") tips.push("Concern: hindari iritan");
+        if(concern==="Pori-pori") tips.push("Concern: kontrol minyak + primer ringan");
+        if(concern==="Kulit tertarik") tips.push("Concern: tambah hidrasi");
+        reco = tips.length ? tips.join(" • ") : "Rekomendasi siap.";
+      }
+      $("#skinReco").textContent = reco;
+    }
+
+    function renderAnalyzer(){
+      const saved = getSkin();
+      ["chipType","chipConcern"].forEach(id=>{
+        document.getElementById(id).querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+      });
+      if(saved){
+        const apply = (id,val)=>{
+          if(!val) return;
+          const box = document.getElementById(id);
+          const target = [...box.querySelectorAll(".chip")].find(c=>c.getAttribute("data-v")===val);
+          if(target) target.classList.add("active");
+        };
+        apply("chipType", saved.type);
+        apply("chipConcern", saved.concern);
+      }
+      renderSkinText();
+    }
+
+    $("#btnSaveSkin").addEventListener("click", ()=>{
+      const type = getSelected("chipType");
+      const concern = getSelected("chipConcern");
+      setSkin({type, concern});
+      toast("Skin analyzer tersimpan.");
+      renderDashboard();
+    });
+
+    function renderDashboard(){
+      const sess = getSession();
+      $("#dashHello").textContent = sess ? `Halo, ${sess.fullname} 👋` : "Halo! (Silakan login)";
+      $("#dashCart").textContent = String(getCart().reduce((s,i)=>s+i.qty,0));
+      $("#dashSpent").textContent = money(cartTotal());
+
+      const last = getLastOrder();
+      if(!last){
+        $("#dashLast").textContent = "Belum ada pesanan selesai.";
+      }else{
+        const date = new Date(last.at);
+        $("#dashLast").innerHTML =
+          `<b>Pesanan terakhir:</b><br>
+           ${date.toLocaleString("id-ID")}<br>
+           Total: <b>${money(last.total)}</b><br>
+           Penerima: ${last.name}`;
+      }
+
+      renderStats();
+      refreshAuthUI();
+    }
+
+    $("#btnWipe").addEventListener("click", ()=>{
+      store.del("elzira_users");
+      store.del("elzira_session");
+      store.del("elzira_cart");
+      store.del("elzira_skin");
+      store.del("elzira_last_order");
+      toast("Data demo direset.");
+      renderStats();
+      refreshAuthUI();
+      renderDashboard();
+      go("home");
+    });
+
+    function renderStats(){
+      const cart = getCart();
+      const qty = cart.reduce((s,i)=>s+i.qty,0);
+      const total = cartTotal();
+      $("#cartCount").textContent = String(qty);
+      $("#statCart").textContent = String(qty);
+      $("#statTotal").textContent = money(total);
+      updateSums();
+    }
+
+    renderProducts("");
+    renderStats();
+    refreshAuthUI();
+    renderDashboard();
+  </script>
+</body>
+</html>
